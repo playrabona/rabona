@@ -1,5 +1,5 @@
 // عامل الخدمة: بيخلي اللعبة تشتغل أوفلاين بعد أول تحميل
-const CACHE = 'rabona-v3';
+const CACHE = 'rabona-v4';
 self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', (event) => {
