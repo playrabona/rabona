@@ -988,13 +988,17 @@ body.phone #tknob{width:38%;height:38%;left:50%;top:50%;margin:-19% 0 0 -19%;bac
  <button class="btn" id="cin-go">تمام، العب</button>
 </div></div>
 <div id="rotate" class="hidden"><div class="rot-wrap"><svg viewBox="0 0 40 40" width="72" height="72"><rect x="13" y="4" width="14" height="32" rx="3" fill="none" stroke="#ffd23f" stroke-width="2.4"/><path d="M6 30a14 14 0 0 1 4-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 30l-3-4m3 4l4-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><b>لف الموبايل بالعرض</b><span>اللعب بالعرض بس — العرض أوسع والتحكم أوضح</span></div></div>
-<script src="game.3444ffdca8.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
+<script src="game.0187e94b31.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
 function ap(){var ar=m.classList.contains("ar");
  if(a){var t=a.dataset[ar?"ar":"en"];if(t)a.textContent=t;a.setAttribute("lang",ar?"ar":"en");}
  m.querySelectorAll("[data-en][data-ar]").forEach(function(e){var v=e.dataset[ar?"ar":"en"];if(v)e.textContent=v;e.setAttribute("lang",ar?"ar":"en");});}
 ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["class"]});}catch(e){}})();</script>
-<script>window.__ASSETS=[["assets/webp-d2e8dfb3b5.webp",102770],["assets/webp-5d192989b2.webp",120120],["assets/webp-08be41065a.webp",53948],["assets/webp-2a7040467a.webp",42832],["assets/webp-2c672723f8.webp",78820],["assets/webp-04d760f96f.webp",168370],["assets/webp-3296ae61df.webp",118916],["assets/webp-2dd3428ba7.webp",128914],["assets/webp-f4cb4642cb.webp",184572],["assets/glb-4a8639cd8e.glb",1944116],["assets/glb-d85bd9d763.glb",211756],["assets/glb-3b994c099c.glb",563336],["assets/glb-f361390c08.glb",3378248]];window.__loadState="loading";</script><div id="ld"><div class="ld-wrap"><div class="ld-title">رابونا</div><div class="ld-sub" id="ld-now">بنحضّر الملعب…</div><div class="ld-track"><div class="ld-bar" id="ld-bar"></div></div><div class="ld-meta"><span id="ld-pct">0%</span><span id="ld-cnt"></span></div><div class="ld-err" id="ld-err" hidden><p>مش قادرين نحمّل ملفات اللاعب. اتأكد من النت وجرّب تاني.</p><button id="ld-retry">جرّب تاني</button><button id="ld-skip">دخول القائمة</button></div></div></div><script>(function(){
-  var A = (window.__ASSETS || []).slice();
+<script>window.__ASSETS=[["assets/webp-d2e8dfb3b5.webp",102770],["assets/webp-5d192989b2.webp",120120],["assets/webp-08be41065a.webp",53948],["assets/webp-2a7040467a.webp",42832],["assets/webp-2c672723f8.webp",78820],["assets/webp-04d760f96f.webp",168370],["assets/webp-3296ae61df.webp",118916],["assets/webp-2dd3428ba7.webp",128914],["assets/webp-f4cb4642cb.webp",184572],["assets/glb-4a8639cd8e.glb",1944116],["assets/glb-d85bd9d763.glb",211756],["assets/glb-3b994c099c.glb",563336],["assets/glb-f361390c08.glb",3378248],["assets/clips-46f05e3cbf.json",3733799]];window.__loadState="loading";</script><div id="ld"><div class="ld-wrap"><div class="ld-title">رابونا</div><div class="ld-sub" id="ld-now">بنحضّر الملعب…</div><div class="ld-track"><div class="ld-bar" id="ld-bar"></div></div><div class="ld-meta"><span id="ld-pct">0%</span><span id="ld-cnt"></span></div><div class="ld-err" id="ld-err" hidden><p>مش قادرين نحمّل ملفات اللاعب. اتأكد من النت وجرّب تاني.</p><button id="ld-retry">جرّب تاني</button><button id="ld-skip">دخول القائمة</button></div></div></div><script>(function(){
+  // ملف الكليبات (json) بيتحمّل في الخلفية: مش بنستناه عشان نفتح القائمة،
+  // لأن الكليبات مش محتاجة غير لما الميش يتحرك، والماتش مايبدأش من غير ميش.
+  var ALL = (window.__ASSETS || []).slice();
+  var A = ALL.filter(function(a){ return !/\.json$/.test(a[0]); });
+  var BG = ALL.filter(function(a){ return /\.json$/.test(a[0]); });
   var TOTAL = A.reduce(function(s,a){ return s + a[1]; }, 0);
   var el = document.getElementById('ld'), bar = document.getElementById('ld-bar'),
       pctEl = document.getElementById('ld-pct'), cntEl = document.getElementById('ld-cnt'),
@@ -1021,7 +1025,7 @@ ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["c
     nowEl.textContent = 'تمام'; bar.style.width = '100%'; pctEl.textContent = '100%';
     setTimeout(function(){ el.classList.add('ld-out'); setTimeout(function(){ el.style.display='none'; }, 500); }, 180);
   }
-  function one(item, cb){
+  function one(item, cb, bg){
     var url = item[0], size = item[1], x = new XMLHttpRequest();
     current = label(url);
     x.open('GET', url, true); x.responseType = 'arraybuffer';
@@ -1029,20 +1033,24 @@ ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["c
     x.onprogress = function(e){ if (e.lengthComputable) { got += (e.loaded - last); last = e.loaded; paint(); } };
     x.onload = function(){
       if (x.status === 200 || x.status === 0) {
+        // حزمة الكليبات: بنفكّها هنا عشان تبقى جاهزة قبل ما الميش يتبني
+        if (/\.json$/.test(url)) { try { window.__CLIP_PACK = JSON.parse(new TextDecoder().decode(x.response)); } catch (e) { window.__CLIP_PACK = null; } }
         got += (size - last); done++; paint(); cb(null);
-      } else { failed++; showError(); cb(1); }
+      } else { if (!bg) { failed++; showError(); } cb(1); }
     };
-    x.onerror = function(){ failed++; showError(); cb(1); };
+    x.onerror = function(){ if (!bg) { failed++; showError(); } cb(1); };
     x.send();
   }
-  function run(list, cb){
+  function run(list, cb, bg){
     var i = 0;
     (function next(){
       if (i >= list.length) return cb();
-      one(list[i++], function(){ next(); });
+      one(list[i++], function(){ next(); }, bg);
     })();
   }
   paint();
+  // ملف الكليبات لو فشل مش بيمنع اللعب: الكليبات الإضافية بتتساب والبيسك بتاع الموديل بيفضل
+  if (BG.length) run(BG, function(){}, true);
   run(A, function(){
     if (failed) showError(); else finish();
   });
