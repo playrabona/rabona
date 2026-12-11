@@ -8,6 +8,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // screens folder: static store images, not app assets, never cached by the app
+  if (url.origin === location.origin && /\/screens\//.test(url.pathname)) return;
   if (url.origin === location.origin && FRESH.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
