@@ -839,7 +839,10 @@ body.phone #tknob{width:38%;height:38%;left:50%;top:50%;margin:-19% 0 0 -19%;bac
   #end #end-press .pc-t{font-size:11.5px;margin:4px 0 4px}
 }
 </style>
-<style>#ld{position:fixed;inset:0;z-index:9999;background:#0b1220;display:flex;align-items:center;justify-content:center;
+<style>/* شاشة قصيرة (موبايل بالعرض): أزرار اللعب أصغر ١٥٪ عشان الكادر يتنفس */
+@media (max-height:460px){body.phone #tbtns{width:calc(min(40vw,151px) * var(--tb-scale))!important;gap:7px!important}
+body.phone #tbtns button{font-size:12px!important;padding:8px 4px!important}}
+</style><style>#ld{position:fixed;inset:0;z-index:9999;background:#0b1220;display:flex;align-items:center;justify-content:center;
  font-family:"Cairo","Segoe UI",system-ui,sans-serif;direction:rtl;transition:opacity .45s ease}
 #ld.ld-out{opacity:0;pointer-events:none}
 #ld .ld-wrap{width:min(86vw,420px);text-align:center}
@@ -988,7 +991,7 @@ body.phone #tknob{width:38%;height:38%;left:50%;top:50%;margin:-19% 0 0 -19%;bac
  <button class="btn" id="cin-go">تمام، العب</button>
 </div></div>
 <div id="rotate" class="hidden"><div class="rot-wrap"><svg viewBox="0 0 40 40" width="72" height="72"><rect x="13" y="4" width="14" height="32" rx="3" fill="none" stroke="#ffd23f" stroke-width="2.4"/><path d="M6 30a14 14 0 0 1 4-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 30l-3-4m3 4l4-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><b>لف الموبايل بالعرض</b><span>اللعب بالعرض بس — العرض أوسع والتحكم أوضح</span></div></div>
-<script src="game.0187e94b31.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
+<script src="game.bdaa75091f.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
 function ap(){var ar=m.classList.contains("ar");
  if(a){var t=a.dataset[ar?"ar":"en"];if(t)a.textContent=t;a.setAttribute("lang",ar?"ar":"en");}
  m.querySelectorAll("[data-en][data-ar]").forEach(function(e){var v=e.dataset[ar?"ar":"en"];if(v)e.textContent=v;e.setAttribute("lang",ar?"ar":"en");});}
