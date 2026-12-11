@@ -1,5 +1,5 @@
 // عامل الخدمة: بيخلي اللعبة تشتغل أوفلاين بعد أول تحميل
-const CACHE = 'rabona-v173';
+const CACHE = 'rabona-v174';
 // صفحة التحميل وصفحة الخصوصية بتتجاب من النت على طول، عشان أي تحديث فيها يبان من أول مرة
 const FRESH = /\/(download|privacy)\.html$/;
 self.addEventListener('install', () => { self.skipWaiting(); });
