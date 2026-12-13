@@ -944,8 +944,8 @@ body.phone .tb svg,body.phone .tb .ic{width:15px;height:15px;display:block;margi
  <div class="hub-player"><div class="hp-glow"></div><img id="hub-player-img" alt="" src="assets/webp-f4cb4642cb.webp"><div class="hp-floor"></div></div>
 
  <div class="hub-tag">
-  <div class="tg1">DREAM BIG</div>
-  <div class="tg2">PLAY <b>RABONA</b></div>
+  <div class="tg1">احلم كبير</div>
+  <div class="tg2">العب <b>RABONA</b></div>
   <svg class="tg-sw" viewBox="0 0 220 16" fill="currentColor" aria-hidden="true"><path d="M1 12.5C58 3.5 140 1.5 219 6.5l-3 4.2C146 6.6 66 8.6 5 16z"/></svg>
  </div>
 
@@ -1030,7 +1030,7 @@ body.phone .tb svg,body.phone .tb .ic{width:15px;height:15px;display:block;margi
  <button class="btn" id="cin-go">تمام، العب</button>
 </div></div>
 <div id="rotate" class="hidden"><div class="rot-wrap"><svg viewBox="0 0 40 40" width="72" height="72"><rect x="13" y="4" width="14" height="32" rx="3" fill="none" stroke="#ffd23f" stroke-width="2.4"/><path d="M6 30a14 14 0 0 1 4-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M6 30l-3-4m3 4l4-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><b>لف الموبايل بالعرض</b><span>اللعب بالعرض بس — العرض أوسع والتحكم أوضح</span></div></div>
-<script src="game.a802b84621.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
+<script src="game.f6fb44e376.js"></script><script>(function(){var a=document.getElementById("privacy-link"),m=document.getElementById("menu");if(!a||!m)return;
 function ap(){var ar=m.classList.contains("ar");
  if(a){var t=a.dataset[ar?"ar":"en"];if(t)a.textContent=t;a.setAttribute("lang",ar?"ar":"en");}
  m.querySelectorAll("[data-en][data-ar]").forEach(function(e){var v=e.dataset[ar?"ar":"en"];if(v)e.textContent=v;e.setAttribute("lang",ar?"ar":"en");});}
@@ -1173,4 +1173,4 @@ ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["c
     window.__loadState = 'skipped';
   };
 })();
-</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }</script></body></html>
+</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {addEventListener("load", function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update().catch(function(){});document.addEventListener("visibilitychange",function(){ if(!document.hidden) r.update().catch(function(){}); });}).catch(function(){}); }); }</script></body></html>
