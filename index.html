@@ -1126,12 +1126,14 @@ ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["c
     current = label(url);
     x.open('GET', url, true); x.responseType = 'arraybuffer';
     var last = 0;
-    x.onprogress = function(e){ if (e.lengthComputable) { got += (e.loaded - last); last = e.loaded; paint(); } };
+    // ملف الكليبات بيتحمّل من نفس الدالة، وكان بيزوّد العدّاد والبایتات فوق قائمة الأصول
+    // فكان العدّاد يوصل 14 من 13. بنعدّ أصول اللعبة بس، والكليبات بتتحمّل في الخلفية.
+    x.onprogress = function(e){ if (!bg && e.lengthComputable) { got += (e.loaded - last); last = e.loaded; paint(); } };
     x.onload = function(){
       if (x.status === 200 || x.status === 0) {
         // حزمة الكليبات: بنفكّها هنا عشان تبقى جاهزة قبل ما الميش يتبني
         if (/\.json$/.test(url)) { try { window.__CLIP_PACK = JSON.parse(new TextDecoder().decode(x.response)); } catch (e) { window.__CLIP_PACK = null; } }
-        got += (size - last); done++; paint(); cb(null);
+        if (!bg) { got += (size - last); done++; paint(); } cb(null);
       } else { if (!bg) { failed++; showError(); } cb(1); }
     };
     x.onerror = function(){ if (!bg) { failed++; showError(); } cb(1); };
