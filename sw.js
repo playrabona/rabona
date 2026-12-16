@@ -1,5 +1,5 @@
 // عامل الخدمة: بيخلي اللعبة تشتغل أوفلاين، وبيجيب النسخة الجديدة على طول
-const CACHE = 'rabona-v298';
+const CACHE = 'rabona-v299';
 // صفحات المفروض تتجاب طازة كل مرة: صفحة التحميل وصفحة الخصوصية ومجلد الصور
 const BYPASS = [/\/download\.html$/, /\/privacy\.html$/, /\/screens\//];
 self.addEventListener('install', () => { self.skipWaiting(); });

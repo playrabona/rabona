@@ -1091,78 +1091,97 @@ ap();try{new MutationObserver(ap).observe(m,{attributes:true,attributeFilter:["c
     arm();
   } catch (e) {}
 })();
-</script><script>window.__ASSETS=[["assets/webp-d2e8dfb3b5.webp",102770],["assets/webp-5d192989b2.webp",120120],["assets/webp-08be41065a.webp",53948],["assets/webp-2a7040467a.webp",42832],["assets/webp-2c672723f8.webp",78820],["assets/webp-04d760f96f.webp",168370],["assets/webp-3296ae61df.webp",118916],["assets/webp-2dd3428ba7.webp",128914],["assets/webp-f4cb4642cb.webp",184572],["assets/glb-4a8639cd8e.glb",1944116],["assets/glb-d85bd9d763.glb",211756],["assets/glb-3b994c099c.glb",563336],["assets/glb-f361390c08.glb",3378248],["assets/clips-46f05e3cbf.json",3733799]];window.__loadState="loading";</script><div id="ld"><div class="ld-wrap"><div class="ld-title">رابونا</div><div class="ld-sub" id="ld-now">بنحضّر الملعب…</div><div class="ld-track"><div class="ld-bar" id="ld-bar"></div></div><div class="ld-meta"><span id="ld-pct">0%</span><span id="ld-cnt"></span></div><div class="ld-err" id="ld-err" hidden><p>مش قادرين نحمّل ملفات اللاعب. اتأكد من النت وجرّب تاني.</p><button id="ld-retry">جرّب تاني</button><button id="ld-skip">دخول القائمة</button></div></div></div><script>(function(){
-  // ملف الكليبات (json) بيتحمّل في الخلفية: مش بنستناه عشان نفتح القائمة،
-  // لأن الكليبات مش محتاجة غير لما الميش يتحرك، والماتش مايبدأش من غير ميش.
+</script><script>window.__ASSETS=[["assets/webp-d2e8dfb3b5.webp",102770],["assets/webp-5d192989b2.webp",120120],["assets/webp-08be41065a.webp",53948],["assets/webp-2a7040467a.webp",42832],["assets/webp-2c672723f8.webp",78820],["assets/webp-04d760f96f.webp",168370],["assets/webp-3296ae61df.webp",118916],["assets/webp-2dd3428ba7.webp",128914],["assets/webp-f4cb4642cb.webp",184572],["assets/glb-4a8639cd8e.glb",1944116],["assets/glb-d85bd9d763.glb",211756],["assets/glb-3b994c099c.glb",563336],["assets/glb-f361390c08.glb",3378248],["assets/clips-46f05e3cbf.json",3733799]];window.__loadState="loading";</script><div id="ld"><div class="ld-wrap"><div class="ld-title">رابونا</div><div class="ld-sub" id="ld-now">بنحضّر الملعب…</div><div class="ld-track"><div class="ld-bar" id="ld-bar"></div></div><div class="ld-meta"><span id="ld-pct">0%</span><span id="ld-cnt"></span></div><div class="ld-err" id="ld-err" hidden><p>مش قادرين نحمّل ملفات اللعبة. اتأكد من النت وجرّب تاني.</p><button id="ld-retry">جرّب تاني</button><button id="ld-skip">دخول القائمة</button></div></div></div><script>(function(){
+  // الكليبات الإضافية بتتحمّل في الخلفية والقائمة مش بتستناها.
   var ALL = (window.__ASSETS || []).slice();
   var A = ALL.filter(function(a){ return !/\.json$/.test(a[0]); });
   var BG = ALL.filter(function(a){ return /\.json$/.test(a[0]); });
   var TOTAL = A.reduce(function(s,a){ return s + a[1]; }, 0);
+  var IDLE_TIMEOUT_MS = 15000;
   var el = document.getElementById('ld'), bar = document.getElementById('ld-bar'),
       pctEl = document.getElementById('ld-pct'), cntEl = document.getElementById('ld-cnt'),
       nowEl = document.getElementById('ld-now'), errEl = document.getElementById('ld-err');
   if (!el) return;
-  var done = 0, got = 0, failed = 0, current = null, finished = false;
-  function mb(n){ return n >= 1048576 ? (n/1048576).toFixed(1)+' م.ب' : Math.max(1, Math.round(n/1024))+' ك.ب'; }
+  var done = 0, got = 0, finished = false;
+  function mb(n){ return n >= 1048576 ? (n/1048576).toFixed(1)+' م.ب' : (n === 0 ? 0 : Math.max(1, Math.round(n/1024)))+' ك.ب'; }
   function label(url){ return /\.glb$/.test(url) ? 'ملفات اللاعب' : /\.webp$/.test(url) ? 'صور القائمة' : 'ملفات اللعبة'; }
   function paint(){
     var p = TOTAL ? Math.min(100, Math.round(100 * got / TOTAL)) : 0;
     bar.style.width = p + '%';
     pctEl.textContent = p + '%';
     cntEl.textContent = done + ' من ' + A.length + ' · ' + mb(got) + ' / ' + mb(TOTAL);
-    if (current && !finished) nowEl.textContent = 'بنحمّل ' + current + '…';
   }
   function showError(){
     finished = true; window.__loadState = 'error';
     nowEl.textContent = 'التحميل ما كملش';
     errEl.hidden = false;
-    if (window.__meshState) window.__meshState = 'err:asset';
+    if (window.__meshState && window.__meshState !== 'ok') window.__meshState = 'err:asset';
   }
   function finish(){
     if (finished) return; finished = true; window.__loadState = 'done';
     nowEl.textContent = 'تمام'; bar.style.width = '100%'; pctEl.textContent = '100%';
     setTimeout(function(){ el.classList.add('ld-out'); setTimeout(function(){ el.style.display='none'; }, 500); }, 180);
   }
-  function one(item, cb, bg){
+  function one(item, cb, bg, retry, refresh){
     var url = item[0], size = item[1], x = new XMLHttpRequest();
-    current = label(url);
-    x.open('GET', url, true); x.responseType = 'arraybuffer';
-    var last = 0;
-    // ملف الكليبات بيتحمّل من نفس الدالة، وكان بيزوّد العدّاد والبایتات فوق قائمة الأصول
-    // فكان العدّاد يوصل 14 من 13. بنعدّ أصول اللعبة بس، والكليبات بتتحمّل في الخلفية.
-    x.onprogress = function(e){ if (!bg && e.lengthComputable) { got += (e.loaded - last); last = e.loaded; paint(); } };
-    x.onload = function(){
-      if (x.status === 200 || x.status === 0) {
-        // حزمة الكليبات: بنفكّها هنا عشان تبقى جاهزة قبل ما الميش يتبني
-        if (/\.json$/.test(url)) { try { window.__CLIP_PACK = JSON.parse(new TextDecoder().decode(x.response)); } catch (e) { window.__CLIP_PACK = null; } }
-        if (!bg) { got += (size - last); done++; paint(); } cb(null);
-      } else { if (!bg) { failed++; showError(); } cb(1); }
+    var last = 0, reported = 0, settled = false, timer;
+    if (!bg) nowEl.textContent = retry ? 'بنجرب تاني… ' + label(url) : 'بنحمّل ' + label(url) + '…';
+    function arm(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ fail(true); }, IDLE_TIMEOUT_MS);
+    }
+    function settle(){
+      if (settled) return false;
+      settled = true; clearTimeout(timer); return true;
+    }
+    function fail(abort){
+      if (!settle()) return;
+      if (abort) x.abort();
+      if (!bg) { got -= reported; paint(); }
+      if (!retry) one(item, cb, bg, true, refresh);
+      else cb(1);
+    }
+    x.onprogress = function(e){
+      // أي بايت جديد بيمدّ المهلة، حتى لو السيرفر مابعتش حجم الملف.
+      if (settled || e.loaded <= last) return;
+      last = e.loaded; arm();
+      if (!bg) { var n = Math.min(size, last); got += n - reported; reported = n; paint(); }
     };
-    x.onerror = function(){ if (!bg) { failed++; showError(); } cb(1); };
-    x.send();
+    x.onload = function(){
+      if (settled) return;
+      if (x.status !== 200 && !(x.status === 0 && location.protocol === 'file:')) return fail(false);
+      if (!x.response || x.response.byteLength === 0) return fail(false);
+      if (bg) {
+        try { window.__CLIP_PACK = JSON.parse(new TextDecoder().decode(x.response)); }
+        catch (e) { return fail(false); }
+      }
+      settle();
+      if (!bg) { got += size - reported; done++; paint(); }
+      cb(null);
+    };
+    x.onerror = function(){ fail(false); };
+    x.onabort = function(){ fail(false); };
+    // رابط جديد للمحاولة التانية عشان مانستناش نفس طلب الشبكة اللي علّق.
+    var requestUrl = (retry || refresh) && /^https?:$/.test(location.protocol)
+      ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'retry=' + Date.now() : url;
+    try { x.open('GET', requestUrl, true); x.responseType = 'arraybuffer'; arm(); x.send(); }
+    catch (e) { fail(false); }
   }
-  function run(list, cb, bg){
+  function run(list, cb, bg, refresh){
     var i = 0;
-    (function next(){
-      if (i >= list.length) return cb();
-      one(list[i++], function(){ next(); }, bg);
+    (function next(err){
+      if (err || i >= list.length) return cb(err);
+      one(list[i++], next, bg, false, refresh);
     })();
   }
-  paint();
-  // ملف الكليبات لو فشل مش بيمنع اللعب: الكليبات الإضافية بتتساب والبيسك بتاع الموديل بيفضل
+  function loadRequired(refresh){
+    done = 0; got = 0; finished = false; errEl.hidden = true; window.__loadState = 'loading'; paint();
+    run(A, function(err){ if (err) showError(); else finish(); }, false, refresh);
+  }
   if (BG.length) run(BG, function(){}, true);
-  run(A, function(){
-    if (failed) showError(); else finish();
-  });
-  document.getElementById('ld-retry').onclick = function(){
-    var again = A.filter(function(a){ return true; });
-    failed = 0; done = 0; got = 0; finished = false; errEl.hidden = true; window.__loadState = 'loading'; paint();
-    run(again, function(){ if (failed) showError(); else finish(); });
-  };
-  // ===== بوابة الميش: اللعبة بتسأل هنا قبل ما تبدأ ماتش =====
-  // القرار: لو ميش اللاعب نفسه ما وصلش، الماتش مايبدأش. السبب إن اللعبة كلها عن لاعب واحد
-  // وبتشوف رجليه، ومجسّم بديل بيتحرك كويس بيخلي أي حركة تبان بايظة، فالصدق هنا أهم من البديل.
-  // الاستثناء: لو ميش أخف (LOD) وصل، بنسمح باللعب عليه لأنه لاعب حقيقي مش اختراع.
+  loadRequired();
+  document.getElementById('ld-retry').onclick = function(){ loadRequired(true); };
+  // الماتش محتاج مجسّم اللاعب أو نسخته الأخف.
   window.__assetOK = function(){
     var mainOk = window.__meshState === 'ok', farOk = !!window.__farGeo;
     window.__meshLod = mainOk ? 'main' : (farOk ? 'far' : 'none');
